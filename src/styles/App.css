@@ -1,0 +1,411 @@
+/* Reset et styles de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+  line-height: 1.6;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Container principal du formulaire */
+.sample-form-container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sample-form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Titre principal */
+.sample-form-container h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 35px;
+  font-size: 2rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.sample-form-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 2px;
+}
+
+/* Messages */
+.message {
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-weight: 500;
+  text-align: center;
+  border: 2px solid transparent;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.message.success {
+  background: #f0fff4;
+  color: #2d7740;
+  border-color: #9ae6b4;
+  box-shadow: 0 2px 10px rgba(154, 230, 180, 0.3);
+}
+
+.message.error {
+  background: #fff5f5;
+  color: #c53030;
+  border-color: #fc8181;
+  box-shadow: 0 2px 10px rgba(252, 129, 129, 0.3);
+}
+
+/* Formulaire */
+.sample-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Groupes de formulaire */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.form-label.required::after {
+  content: '*';
+  color: #e53e3e;
+  font-weight: bold;
+}
+
+/* Champs de saisie */
+.form-input, .form-select {
+  padding: 15px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: white;
+  color: #333;
+  font-family: inherit;
+  width: 100%;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.form-input:hover, .form-select:hover {
+  border-color: #cbd5e0;
+}
+
+.form-input.error, .form-select.error {
+  border-color: #e53e3e;
+  box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.15);
+}
+
+.form-input:disabled, .form-select:disabled {
+  background: #f7fafc;
+  color: #a0aec0;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+}
+
+.form-input::placeholder {
+  color: #a0aec0;
+}
+
+/* Messages d'erreur */
+.error-message {
+  color: #e53e3e;
+  font-size: 13px;
+  margin-top: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.error-message::before {
+  content: '⚠';
+  font-size: 14px;
+}
+
+/* Section cascade */
+.cascade-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+  padding: 30px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  margin-top: 15px;
+  position: relative;
+}
+
+.cascade-section h3 {
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.cascade-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #667eea;
+  border-radius: 2px;
+}
+
+/* Bouton de soumission */
+.submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 18px 35px;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 25px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.submit-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Style pour les options de sélection */
+.form-select option {
+  padding: 12px;
+  font-size: 15px;
+}
+
+.form-select option:checked {
+  background: #667eea linear-gradient(0deg, #667eea 0%, #667eea 100%);
+  color: white;
+}
+
+/* Indicateur de statut pour les dropdowns */
+.form-select:disabled {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a0aec0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+/* Animation de chargement */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Animation d'apparition pour les nouveaux dropdowns */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App {
+    padding: 15px;
+    align-items: flex-start;
+  }
+  
+  .sample-form-container {
+    padding: 30px 25px;
+    margin: 10px 0;
+    border-radius: 12px;
+  }
+  
+  .sample-form-container h1 {
+    font-size: 1.7rem;
+    margin-bottom: 30px;
+  }
+  
+  .cascade-section {
+    padding: 25px 20px;
+  }
+  
+  .form-input, .form-select {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+  
+  .submit-btn {
+    padding: 16px 30px;
+    font-size: 16px;
+  }
+  
+  .message {
+    padding: 14px 18px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sample-form-container {
+    padding: 25px 20px;
+    border-radius: 10px;
+  }
+  
+  .sample-form-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+  }
+  
+  .cascade-section {
+    padding: 20px 15px;
+  }
+  
+  .sample-form {
+    gap: 20px;
+  }
+  
+  .form-input, .form-select {
+    padding: 12px 14px;
+  }
+}
+
+/* Amélioration de l'accessibilité */
+.form-input:focus-visible, 
+.form-select:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Style pour les états de chargement */
+.loading-text {
+  color: #718096;
+  font-style: italic;
+}
+
+/* Badge pour les capacités des ziplocs */
+.capacity-badge {
+  font-size: 12px;
+  background: #edf2f7;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-left: 8px;
+  color: #4a5568;
+}
+
+/* Effet de brillance sur le container */
+.sample-form-container {
+  backdrop-filter: blur(10px);
+}
+
+/* Transition pour les interactions */
+.form-input, .form-select, .submit-btn, .message {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
